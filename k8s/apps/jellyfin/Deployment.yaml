@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: jellyfin-container
-          image: jellyfin/jellyfin:12.1
+          image: jellyfin/jellyfin:12.3
           readinessProbe:
             httpGet:
               port: jellyfin-port
