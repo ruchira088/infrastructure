@@ -110,7 +110,7 @@ spec:
               name: gluetun-data
       containers:
         - name: qbittorrent-container
-          image: lscr.io/linuxserver/qbittorrent:5.2.3_v2.0.14-ls477
+          image: lscr.io/linuxserver/qbittorrent:5.3.0_v2.1.2-ls484
           env:
             - name: PUID
               value: "1000"
