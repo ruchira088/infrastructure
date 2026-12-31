@@ -1,0 +1,4 @@
+# K3s prepends this issuer to its built-in issuer list. Keep the default Kubernetes API audiences.
+kube-apiserver-arg+:
+  - service-account-issuer-=https://oidc.home.ruchij.com
+  - service-account-jwks-uri=https://oidc.home.ruchij.com/openid/v1/jwks

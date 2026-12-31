@@ -11,6 +11,7 @@ k8s/
 ├── apps/                  # Workloads on the home k3s cluster (one directory per app)
 ├── k8s-resource-files/    # Cluster add-ons: Let's Encrypt ClusterIssuer, Headlamp
 ├── setup-k8s.yaml         # Ansible playbook that bootstraps cert-manager + add-ons
+├── home-oidc/             # AWS federation for service accounts on the home server
 ├── route-53-credentials/  # Terraform: IAM user for cert-manager DNS-01 challenges
 └── k3s/                   # Terraform: k3s on EC2 (single node, or 3-node HA behind an NLB)
 monitoring/                # kube-prometheus-stack (Prometheus + Grafana) via Helm
@@ -101,6 +102,7 @@ terraform -chdir=<dir> plan
 |---|---|
 | `k8s/k3s/single` | Single k3s node on EC2, with `dev.ruchij.com` and `*.dev.ruchij.com` DNS |
 | `k8s/k3s/cluster` | 3-node HA k3s across AZs behind a Network Load Balancer |
+| [`k8s/home-oidc`](k8s/home-oidc/README.md) | Home K3s OIDC discovery, IAM provider and temporary STS probe |
 | `k8s/route-53-credentials` | IAM user + SSM parameters for cert-manager |
 | `github/terraform` | GitHub Actions OIDC provider and IAM role |
 
